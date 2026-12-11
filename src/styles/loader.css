@@ -1,0 +1,37 @@
+/* Boot loader. Only shown when JavaScript runs (.js on <html>).
+   Failsafe: if the script never finishes, CSS hides it after 4 seconds. */
+.loader { display: none; }
+.js .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--pad-x);
+  background: #000;
+  color: var(--text);
+  animation: loader-failsafe 0.4s 4s forwards;
+}
+.js.booted .loader { background: var(--bg); }
+.loader__log {
+  margin: 0;
+  font: 400 clamp(0.8125rem, 1.2vw, 1rem) / 1.9 var(--font-mono);
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+.loader__log .is-current::after { content: '▍'; color: var(--accent); }
+.loader__count {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: var(--pad-x);
+  font: 500 clamp(3rem, 8vw, 7rem) / 1 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.loader.is-done { pointer-events: none; }
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* The canvas fades in from black when the loader leaves. */
+.js .gl { opacity: 0; transition: opacity 0.8s ease-out; }
+.js.gl-in .gl { opacity: 1; }

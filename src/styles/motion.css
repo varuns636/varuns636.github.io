@@ -1,0 +1,30 @@
+/* Masked lines for line-by-line text reveals (see ui/splitLines.ts). */
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line__in { display: block; will-change: transform; }
+
+/* Timeline entries light up when the drawing line reaches them. */
+.has-motion .entry { opacity: 0.28; transform: translateX(-8px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+.has-motion .entry.is-on { opacity: 1; transform: none; }
+
+.ribbons__phone { perspective: 900px; }
+.ribbon__track { will-change: transform; }
+
+/* Small idle loops (time-based on purpose: they are the "breathing"). */
+@media (prefers-reduced-motion: no-preference) {
+  .dot--blink { animation: blink 1s steps(2, start) infinite; }
+  .dot--pulse { animation: pulse 2s var(--ease-out) infinite; }
+}
+@keyframes blink { to { visibility: hidden; } }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 77, 46, 0.6); }
+  100% { box-shadow: 0 0 0 10px rgba(255, 77, 46, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

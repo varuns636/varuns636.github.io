@@ -1,0 +1,84 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  overflow: clip;
+}
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: var(--gap);
+  padding-top: calc(var(--topbar-h) + 4rem);
+  padding-bottom: 2rem;
+}
+.hero__copy {
+  grid-column: 1 / span 6;
+  align-self: center;
+  display: grid;
+  gap: 1.75rem;
+}
+.hero__headline {
+  font: 500 var(--fs-lead) / 1.12 var(--font-display);
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero__status {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex; align-items: center; gap: 0.6em;
+  color: var(--text);
+}
+
+/* Giant name: an outline layer and a filled layer stacked on top.
+   --fill (0 to 1) reveals the filled copy from the bottom up. Phase 2 drives it with scroll. */
+.hero__giant {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  display: grid;
+  justify-items: center;
+  transform: translateY(32%);
+  pointer-events: none;
+  user-select: none;
+}
+.giant {
+  grid-area: 1 / 1;
+  font: 700 var(--fs-giant) / 0.8 var(--font-display);
+  letter-spacing: -0.04em;
+  /* Extra room so clip-path never cuts the curve of the U or the R. */
+  padding: 0.12em 0.1em;
+  white-space: nowrap;
+}
+.giant--outline { color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+.giant--fill { color: var(--text); clip-path: inset(calc((1 - var(--fill, 0)) * 100%) 0 0 0); }
+
+/* Static stand-in for the 3D voice orb (shown until WebGL loads, or if it fails). */
+.hero__orb {
+  position: absolute;
+  z-index: 1;
+  top: 50%; right: 12%;
+  width: clamp(240px, 34vw, 520px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+.orb-fallback {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(237, 237, 239, 0.9) 0 1px, transparent 1.6px) 0 0 / 9px 9px,
+    radial-gradient(circle at 50% 50%, rgba(127, 212, 255, 0.12), transparent 65%);
+  -webkit-mask: radial-gradient(circle at 42% 40%, #000 20%, rgba(0, 0, 0, 0.35) 55%, transparent 70%);
+          mask: radial-gradient(circle at 42% 40%, #000 20%, rgba(0, 0, 0, 0.35) 55%, transparent 70%);
+}
+.has-gl .orb-fallback { opacity: 0; }
+
+@media (max-width: 900px) {
+  .hero__copy { grid-column: 1 / -1; align-self: end; }
+  .hero__orb { top: 30%; right: 50%; transform: translate(50%, -50%); width: min(70vw, 360px); opacity: 0.7; }
+  .hero__inner { padding-top: calc(var(--topbar-h) + 2rem); }
+}
